@@ -23,11 +23,11 @@ const make = (tag, text, className) => {
 function resultColors(axis) {
   return axis.poles.map(([, color], index) => {
     if (axis.intensity === 'Balanced') return color;
-    if (index !== axis.dominant) return '#606060';
+    if (index !== axis.dominant) return '#6d6d6d';
     const channels = color.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16));
     const midpoint = (Math.max(...channels) + Math.min(...channels)) / 2;
     const vivid = channels.map(channel => {
-      const saturated = (midpoint + (channel - midpoint) * 1.85) * 0.88;
+      const saturated = (midpoint + (channel - midpoint) * 2.65) * 0.77;
       return Math.round(Math.max(0, Math.min(255, saturated)));
     });
     return 'rgb(' + vivid.join(', ') + ')';
