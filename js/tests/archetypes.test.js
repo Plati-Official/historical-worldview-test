@@ -30,3 +30,16 @@ test('Stalin and Jefferson require their differentiating tendencies', () => {
   assert.notEqual(matchArchetype(profile([50,10,30,50,10,30,50,70,90,30]), 70)?.name, 'Joseph Stalin');
   assert.notEqual(matchArchetype(profile([50,70,10,50,30,50,90,30,50,70]), 70)?.name, 'Thomas Jefferson');
 });
+
+test('Caesar is excluded when Institutionalism leads, even if his other poles align', () => {
+  const values = [10,57.7,30,50,37.9,50,50,50,75,10];
+  assert.notEqual(matchArchetype(profile(values), 70)?.name, 'Julius Caesar');
+  values[1] = 50;
+  assert.notEqual(matchArchetype(profile(values), 70)?.name, 'Julius Caesar');
+  values[1] = 30;
+  assert.equal(matchArchetype(profile(values), 70)?.name, 'Julius Caesar');
+});
+
+test('a directional match requires more than marginal agreement on at least one primary pole', () => {
+  assert.equal(matchArchetype(profile([47,47,50,50,50,50,50,50,50,47]), 34), null);
+});
