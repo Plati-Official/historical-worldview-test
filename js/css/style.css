@@ -49,22 +49,11 @@ p { margin: .75rem 0 0; }
 .hero-copy > p { max-width: 47ch; }
 .subtitle { color: var(--wine); font: italic clamp(1.25rem, 2.6vw, 1.9rem)/1.3 Georgia, serif; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: 1.55rem; }
-.atlas {
-  aspect-ratio: 1.14; display: grid; place-items: center; position: relative; overflow: hidden;
-  color: #dbc59c; background-color: var(--navy);
-  background-image: linear-gradient(#d5bc8b17 1px, transparent 1px), linear-gradient(90deg, #d5bc8b17 1px, transparent 1px);
-  background-size: 24px 24px;
+.hero-image, .question-image {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: contain; background: var(--navy); outline: 1px solid var(--line); outline-offset: 4px;
 }
-.atlas-frame { position: absolute; inset: .85rem; border: 1px solid #bca57780; display: grid; place-items: center; }
-.sphere { position: relative; height: 75%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #d5bc8b; }
-.sphere::before, .sphere::after, .sphere i { content: ''; position: absolute; border: 1px solid #d5bc8b85; border-radius: 50%; inset: 0 23%; }
-.sphere::after { inset: 23% 0; }
-.sphere i:nth-child(1) { inset: 0 38%; }
-.sphere i:nth-child(2) { inset: 38% 0; }
-.sphere i:nth-child(3) { inset: 49.8% -8%; border-radius: 0; border-width: 1px 0 0; transform: rotate(-32deg); }
-.sphere i:nth-child(4) { inset: -8% 49.8%; border-radius: 0; border-width: 0 0 0 1px; }
-.atlas span { position: absolute; font: .8rem Georgia, serif; }
-.north { top: 3%; }.south { bottom: 3%; }.west { left: 5%; }.east { right: 5%; }
+.question-image { max-width: 560px; margin: 1.35rem 0 0; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 3.4rem 0 0; border-block: 1px solid var(--line); }
 .facts div { padding: .9rem clamp(.35rem, 3vw, 2rem); }
 .facts div + div { border-left: 1px solid var(--line); }
@@ -111,8 +100,6 @@ progress::-moz-progress-bar { background: var(--forest); }
 @media (max-width: 700px) {
   .shell { width: calc(100% - 2rem); }
   .hero { grid-template-columns: 1fr; }
-  .atlas { aspect-ratio: 1.52; }
-  .sphere { height: 68%; }
   .facts { margin-top: 2rem; }
 }
 @media (max-width: 420px) {
