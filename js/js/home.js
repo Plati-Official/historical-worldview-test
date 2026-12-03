@@ -1,4 +1,4 @@
-import { loadProgress, saveProgress } from './storage.js';
+import { loadProgress, newProgress, saveProgress } from './storage.js';
 import { questions } from './questions.js';
 
 const count = loadProgress().answers.filter(Boolean).length;
@@ -14,7 +14,7 @@ if (count > 0) {
     start.addEventListener('click', event => {
       event.preventDefault();
       if (confirm('Restart the test and clear your current answers?')) {
-        saveProgress({ answers: questions.map(() => null), cursor: 0 });
+        saveProgress(newProgress());
         location.href = start.href;
       }
     });

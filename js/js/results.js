@@ -1,6 +1,6 @@
 import { questions } from './questions.js';
 import { score, interpret, encodeResult, decodeResult } from './scoring.js';
-import { loadProgress, saveProgress } from './storage.js';
+import { loadProgress, newProgress, saveProgress } from './storage.js';
 
 const status = document.querySelector('#action-status');
 const content = document.querySelector('#result-content');
@@ -95,7 +95,7 @@ document.querySelector('#retake').addEventListener('click', event => {
     event.preventDefault();
     return;
   }
-  saveProgress({ answers: questions.map(() => null), cursor: 0 });
+  saveProgress(newProgress());
 });
 
 function download(profile, counts) {

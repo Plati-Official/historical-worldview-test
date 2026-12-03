@@ -1,6 +1,6 @@
 import { questions } from './questions.js';
 import { score, encodeResult } from './scoring.js';
-import { loadProgress, saveProgress } from './storage.js';
+import { loadProgress, newProgress, saveProgress } from './storage.js';
 
 let progress = loadProgress();
 const heading = document.querySelector('#question');
@@ -17,13 +17,13 @@ function persist() {
 }
 
 function render(focus = true) {
-  const question = questions[progress.cursor];
-  const selected = progress.answers[progress.cursor];
+  const question = questions[progress.order[progress.cursor] - 1];
+  const selected = progress.answers[question.id - 1];
   const completed = progress.answers.filter(Boolean).length;
   heading.textContent = question.text;
   illustration.src = 'images/questions/' + question.id + '.jpg';
   illustration.hidden = false;
-  status.textContent = 'Question ' + question.id + ' of ' + questions.length;
+  status.textContent = 'Question ' + (progress.cursor + 1) + ' of ' + questions.length;
   meter.max = questions.length;
   meter.value = completed;
   document.querySelector('#completed').textContent = completed + ' answered';
@@ -39,14 +39,14 @@ function render(focus = true) {
     wording.textContent = answer.text;
     button.append(label, wording);
     button.addEventListener('click', () => {
-      progress.answers[progress.cursor] = answer.label;
+      progress.answers[question.id - 1] = answer.label;
       advance();
     });
     return button;
   }));
   previous.disabled = progress.cursor === 0;
   next.hidden = !selected;
-  next.textContent = question.id === questions.length ? 'See results' : 'Next question';
+  next.textContent = progress.cursor === questions.length - 1 ? 'See results' : 'Next question';
   if (focus) heading.focus();
 }
 
@@ -59,7 +59,7 @@ function advance() {
       location.href = 'results.html' + (warning.hidden ? '' : encodeResult(result));
       return;
     }
-    progress.cursor = progress.answers.indexOf(null);
+    progress.cursor = progress.order.findIndex(id => progress.answers[id - 1] === null);
   } else {
     progress.cursor++;
   }
@@ -76,13 +76,13 @@ previous.addEventListener('click', () => {
 next.addEventListener('click', advance);
 document.querySelector('#restart').addEventListener('click', () => {
   if (!confirm('Restart the test and clear your current answers?')) return;
-  progress = { answers: questions.map(() => null), cursor: 0 };
+  progress = newProgress();
   persist();
   render();
 });
 document.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-  const question = questions[progress.cursor];
+  const question = questions[progress.order[progress.cursor] - 1];
   const index = question.answers.findIndex(answer => answer.label === event.key.toUpperCase());
   if (index >= 0) {
     event.preventDefault();
@@ -92,4 +92,5 @@ document.addEventListener('keydown', event => {
 illustration.addEventListener('error', () => {
   illustration.hidden = true;
 });
+persist();
 render();
