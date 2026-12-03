@@ -4,6 +4,7 @@ import { loadProgress, saveProgress } from './storage.js';
 
 let progress = loadProgress();
 const heading = document.querySelector('#question');
+const illustration = document.querySelector('#question-image');
 const options = document.querySelector('#options');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
@@ -20,6 +21,8 @@ function render(focus = true) {
   const selected = progress.answers[progress.cursor];
   const completed = progress.answers.filter(Boolean).length;
   heading.textContent = question.text;
+  illustration.src = 'images/questions/' + question.id + '.jpg';
+  illustration.hidden = false;
   status.textContent = 'Question ' + question.id + ' of ' + questions.length;
   meter.max = questions.length;
   meter.value = completed;
@@ -85,5 +88,8 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     options.children[index].click();
   }
+});
+illustration.addEventListener('error', () => {
+  illustration.hidden = true;
 });
 render();
