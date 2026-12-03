@@ -6,7 +6,7 @@
   <meta name="description" content="Explore how you interpret history across ten historical worldview axes.">
   <title>Your results | Historical Worldview Test</title>
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/results.js"></script>
+  <script type="module" src="js/results.js?v=outlook-guide"></script>
 </head>
 <body class="results">
   <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +29,7 @@
       <p class="counts" id="counts"></p>
       <p class="lead" id="summary"></p>
       <p class="muted">A result near 50% can reflect balanced views or few expressed preferences. The percentages describe your selected answers. They have no statistical validation.</p>
+      <div class="axis-list" id="profile"></div>
       <div class="actions result-actions">
         <button id="copy" type="button">Copy results</button>
         <button id="download" type="button">Download PNG</button>
@@ -41,7 +42,6 @@
         <p id="action-status" role="status"></p>
         <textarea id="manual-copy" aria-label="Text to copy" rows="4" readonly hidden></textarea>
       </div>
-      <div class="axis-list" id="profile"></div>
       <div class="actions result-actions">
         <a class="button primary" id="retake" href="quiz.html">Retake the test</a>
         <a href="index.html">Return to the homepage</a>
