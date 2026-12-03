@@ -1,4 +1,4 @@
-import { questions } from './questions.js';
+import { questions } from './questions.js?v=scoring-v2';
 import { axes } from './axes.js';
 
 const zero = () => axes.map(() => 0);
@@ -12,6 +12,13 @@ export const bounds = axes.map((_, axis) => questions.reduce((range, question) =
   const scores = question.answers.map(answer => contribution(answer)[axis]);
   return { min: range.min + Math.min(...scores), max: range.max + Math.max(...scores) };
 }, { min: 0, max: 0 }));
+
+// Version 1 shared links retain the normalization of the original scoring key.
+const legacyBounds = [
+  [-13, 12], [-26, 24], [-19, 28], [-24, 24], [-16, 22],
+  [-26, 24], [-22, 46], [-39, 54], [-24, 18], [-7, 13]
+].map(([min, max]) => ({ min, max }));
+const currentVersion = 2;
 
 export function score(selections) {
   const raw = zero();
@@ -39,9 +46,10 @@ export const intensityBands = [
   [90, 'Strong tendency'], [100, 'Very strong tendency']
 ];
 
-export function interpret(raw) {
+export function interpret(raw, version = currentVersion) {
+  const ranges = version === 1 ? legacyBounds : bounds;
   return axes.map((axis, i) => {
-    const result = percentages(raw[i], bounds[i]);
+    const result = percentages(raw[i], ranges[i]);
     const dominant = raw[i] >= 0 ? 0 : 1;
     const strength = Math.max(result.positive, result.negative);
     const intensity = intensityBands.find(([limit]) => strength <= limit)[1];
@@ -50,15 +58,19 @@ export function interpret(raw) {
 }
 
 // The fragment contains the format version, ten raw totals and the uncertainty count.
-export function encodeResult({ raw, uncertain }) {
-  return '#r=1.' + [...raw, uncertain].join('.');
+export function encodeResult({ raw, uncertain, version = currentVersion }) {
+  return '#r=' + version + '.' + [...raw, uncertain].join('.');
 }
 
 export function decodeResult(hash) {
-  if (!/^#r=1(?:\.-?\d+){11}$/.test(hash)) return null;
+  const format = /^#r=([12])(?:\.-?\d+){11}$/.exec(hash);
+  if (!format) return null;
+  const version = Number(format[1]);
+  const ranges = version === 1 ? legacyBounds : bounds;
   const values = hash.slice(5).split('.').map(Number);
   const uncertain = values.pop();
   if (!Number.isInteger(uncertain) || uncertain < 0 || uncertain > questions.length) return null;
-  if (!values.every((value, i) => Number.isSafeInteger(value) && value >= bounds[i].min && value <= bounds[i].max)) return null;
-  return { raw: values, uncertain, completed: questions.length };
+  if (!values.every((value, i) => Number.isSafeInteger(value) && value >= ranges[i].min && value <= ranges[i].max)) return null;
+  const result = { raw: values, uncertain, completed: questions.length };
+  return version === currentVersion ? result : { ...result, version };
 }

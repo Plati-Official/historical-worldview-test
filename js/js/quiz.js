@@ -1,5 +1,5 @@
 import { questions } from './questions.js';
-import { score, encodeResult } from './scoring.js';
+import { score, encodeResult } from './scoring.js?v=scoring-v2';
 import { loadProgress, newProgress, saveProgress } from './storage.js';
 
 let progress = loadProgress();

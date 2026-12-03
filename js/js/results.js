@@ -1,5 +1,5 @@
 import { questions } from './questions.js';
-import { score, interpret, encodeResult, decodeResult } from './scoring.js';
+import { score, interpret, encodeResult, decodeResult } from './scoring.js?v=scoring-v2';
 import { loadProgress, newProgress, saveProgress } from './storage.js';
 import { resultDescriptions } from './result-descriptions.js?v=axiomatic';
 
@@ -35,7 +35,7 @@ function resultColors(axis) {
 }
 
 if (result?.completed === questions.length) {
-  const profile = interpret(result.raw).map(axis => ({ ...axis, colors: resultColors(axis) }));
+  const profile = interpret(result.raw, result.version).map(axis => ({ ...axis, colors: resultColors(axis) }));
   const strongest = profile.filter(axis => axis.intensity !== 'Balanced')
     .sort((a, b) => b.strength - a.strength).slice(0, 3);
   const summary = strongest.length
