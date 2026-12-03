@@ -31,7 +31,7 @@ Open the loopback address printed by the server. It serves the site under a repo
 
 The two original Word documents are excluded from Git by `.gitignore`. The app uses the extracted data in `js/questions.js`. Keep question IDs sequential and use each answer’s exact uppercase letter. Labels can skip a letter. Edit the `text` fields for wording. Set `uncertain: true` only for an answer with explicit uncertainty. A substantive zero-point choice has `weights: []` and `uncertain: false`.
 
-Each weight is `[zeroBasedAxisIndex, signedPoints]`. Select the index from the order in `js/axes.js`. Adding to a positive pole or subtracting from a negative pole gives a positive contribution. Adding to a negative pole or subtracting from a positive pole gives a negative contribution. For example, Question 1B has `[[7, 1], [9, -1]]` for +1 Cynicism and +1 Needs. The import maps Universalism to Moral Universalism and Humanity to One Civilization – Humanity.
+Each weight is `[zeroBasedAxisIndex, signedPoints]`. Select the index from the order in `js/axes.js`. Adding to a positive pole or subtracting from a negative pole gives a positive contribution. Adding to a negative pole or subtracting from a positive pole gives a negative contribution. For example, Question 1B has `[[7, 1], [9, -1], [8, 1]]` for +1 Cynicism, +1 Needs and +1 Imperialism. The import maps Universalism to Moral Universalism and Humanity to One Civilization – Humanity.
 
 Questions 8, 52 and 55 skip D in both sources. Question 12C includes both “Different republic” and explicit uncertainty in a single answer. It retains its zero score and counts toward uncertainty. Question 54B retains both source weights, which cancel on the Moral Universalism–Contextualism axis. The pole names follow the scoring document's embedded axis image. About-page descriptions are editorial interpretations.
 
@@ -39,7 +39,7 @@ If you reorder axes or answers, change question identity, or change scoring, upd
 
 ## Replace an illustration
 
-Replace `images/questions/<question ID>.jpg` with a 960 × 540 JPEG. Fit the full illustration inside the frame to preserve its proportions. The homepage and link preview also use Question 10’s image. If you publish to a different address, update the absolute `og:image` URL in `index.html`.
+Replace `images/questions/<question ID>.jpg` with a 960 × 540 JPEG. Resize the full illustration to those dimensions for an edge-to-edge image. The homepage and link preview also use Question 10’s image. If you publish to a different address, update the absolute `og:image` URL in `index.html`.
 
 ## Normalization and interpretation
 
@@ -47,7 +47,7 @@ The engine recalculates totals from one selected answer per question. For each a
 
 The app uses the unrounded dominant percentage to select an intensity band. Edit `intensityBands` in `js/scoring.js` for different upper thresholds. Edit colors and pole descriptions in `js/axes.js` and the page styling in `css/style.css`. PNG export uses the same axis colors and percentages, with typography and spacing defined in `js/results.js`.
 
-Browser storage contains labels and a resume position. The share URL fragment contains a format version, ten aggregate raw scores and the uncertainty count. If storage is unavailable, the completed quiz passes aggregate results through the same kind of fragment. Results are descriptive and have no statistical validation.
+Each new attempt shuffles all 70 question IDs. Browser storage keeps that order, the resume position and answer labels keyed by question ID. Attempts saved before shuffling was introduced keep their original sequence. The share URL fragment contains a format version, ten aggregate raw scores and the uncertainty count. If storage is unavailable, the completed quiz passes aggregate results through the same kind of fragment. Results are descriptive and have no statistical validation.
 
 ## Run tests
 
