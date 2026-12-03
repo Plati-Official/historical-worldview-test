@@ -26,7 +26,10 @@ function resultColors(axis) {
     if (index !== axis.dominant) return '#606060';
     const channels = color.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16));
     const midpoint = (Math.max(...channels) + Math.min(...channels)) / 2;
-    const vivid = channels.map(channel => Math.round(Math.max(0, Math.min(255, midpoint + (channel - midpoint) * 1.85))));
+    const vivid = channels.map(channel => {
+      const saturated = (midpoint + (channel - midpoint) * 1.85) * 0.88;
+      return Math.round(Math.max(0, Math.min(255, saturated)));
+    });
     return 'rgb(' + vivid.join(', ') + ')';
   });
 }
