@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir _site
           cp js/{index,quiz,results,about}.html _site/
-          cp -R js/css js/js _site/
+          cp -R js/css js/js js/images _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
