@@ -111,7 +111,7 @@ if (result?.completed === questions.length) {
   const url = new URL(location.href);
   url.hash = encodeResult(result);
   document.querySelector('#share-url').value = url.href;
-  const { matchArchetype } = await import('./archetypes.js?v=archetypes');
+  const { matchArchetype } = await import('./archetypes.js?v=defining-poles');
   const archetype = matchArchetype(profile, result.completed - result.uncertain) ?? noMatch;
   const portrait = showArchetype(archetype);
 

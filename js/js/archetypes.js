@@ -233,6 +233,10 @@ export function matchArchetype(profile, substantiveAnswers) {
   for (const archetype of archetypes) {
     if (archetype === midpoint) continue;
     if (!archetype.required.every(pole => Math.sign(pole) * positions[Math.abs(pole) - 1] > 0)) continue;
+    // Secondary agreement cannot offset disagreement on a defining pole.
+    const defining = archetype.mapping.flatMap((weight, i) =>
+      Math.abs(weight) === 2 ? [Math.sign(weight) * positions[i]] : []);
+    if (defining.some(agreement => agreement <= 0) || !defining.some(agreement => agreement > 0.1)) continue;
     let agreement = 0;
     let totalWeight = 0;
     archetype.mapping.forEach((weight, i) => {
