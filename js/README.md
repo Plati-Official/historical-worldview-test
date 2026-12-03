@@ -19,6 +19,7 @@ Open the loopback address printed by the server. It serves the site under a repo
 | `index.html`, `quiz.html`, `results.html`, `about.html` | Homepage, questionnaire, profile and axis explanations |
 | `css/style.css` | Palette, layout, typography, mobile and print styles |
 | `js/questions.js` | Ordered source questions, answer labels, wording, uncertainty flags and signed weights |
+| `images/questions/` | Numbered 960 × 540 JPEG illustrations |
 | `js/axes.js` | Ordered pole names, colors and editorial interpretations |
 | `js/scoring.js` | Raw totals, attainable bounds, normalization, intensity bands and share encoding |
 | `js/storage.js` | Local progress scoped to the website path |
@@ -35,6 +36,10 @@ Each weight is `[zeroBasedAxisIndex, signedPoints]`. Select the index from the o
 Questions 8, 52 and 55 skip D in both sources. Question 12C includes both “Different republic” and explicit uncertainty in a single answer. It retains its zero score and counts toward uncertainty. Question 54B retains both source weights, which cancel on the Moral Universalism–Contextualism axis. The pole names follow the scoring document's embedded axis image. About-page descriptions are editorial interpretations.
 
 If you reorder axes or answers, change question identity, or change scoring, update the data and tests together. Increment the storage key version in `js/storage.js` for incompatible saved progress. For score changes, preserve a decoder for old shared results or increment the fragment version and explain the compatibility change. Existing version 1 links use version 1 scoring bounds.
+
+## Replace an illustration
+
+Replace `images/questions/<question ID>.jpg` with a 960 × 540 JPEG. Fit the full illustration inside the frame to preserve its proportions. The homepage and link preview also use Question 10’s image. If you publish to a different address, update the absolute `og:image` URL in `index.html`.
 
 ## Normalization and interpretation
 
