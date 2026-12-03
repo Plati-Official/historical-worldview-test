@@ -26,6 +26,8 @@ const archetypes = [
   {
     "id": 2,
     "name": "Julius Caesar",
+    "primaryMinimums": { "1": 0.1, "9": 0 },
+    "rankingMultipliers": { "1": 1.4 },
     "title": "The Caesarist",
     "image": "images/archetypes/2.png",
     "description": "You regard exceptional individuals and their political will as among the principal forces shaping history. You believe that established laws, institutions and inherited political arrangements possess no unconditional authority over the demands of historical circumstances. You place particular significance on unified political authority, decisive leadership and the capacity of individuals to transform the political order.",
@@ -235,14 +237,19 @@ export function matchArchetype(profile, substantiveAnswers) {
     if (!archetype.required.every(pole => Math.sign(pole) * positions[Math.abs(pole) - 1] > 0)) continue;
     // Secondary agreement cannot offset disagreement on a defining pole.
     const defining = archetype.mapping.flatMap((weight, i) =>
-      Math.abs(weight) === 2 ? [Math.sign(weight) * positions[i]] : []);
-    if (defining.some(agreement => agreement <= 0) || !defining.some(agreement => agreement > 0.1)) continue;
+      Math.abs(weight) === 2 ? [{ index: i, agreement: Math.sign(weight) * positions[i] }] : []);
+    const eligible = defining.every(({ index, agreement }) => {
+      const minimum = archetype.primaryMinimums?.[index];
+      return minimum === undefined ? agreement > 0 : agreement >= minimum;
+    });
+    if (!eligible || !defining.some(({ agreement }) => agreement > 0.1)) continue;
     let agreement = 0;
     let totalWeight = 0;
     archetype.mapping.forEach((weight, i) => {
       if (weight === null) return;
-      agreement += weight * positions[i];
-      totalWeight += Math.abs(weight);
+      const rankedWeight = weight * (archetype.rankingMultipliers?.[i] ?? 1);
+      agreement += rankedWeight * positions[i];
+      totalWeight += Math.abs(rankedWeight);
     });
     const weightedAgreement = agreement / totalWeight;
     if (weightedAgreement > bestAgreement) {
