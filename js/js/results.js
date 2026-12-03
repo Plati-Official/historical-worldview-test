@@ -20,8 +20,19 @@ const make = (tag, text, className) => {
   return node;
 };
 
+function resultColors(axis) {
+  return axis.poles.map(([, color], index) => {
+    if (axis.intensity === 'Balanced') return color;
+    if (index !== axis.dominant) return '#606060';
+    const channels = color.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16));
+    const midpoint = (Math.max(...channels) + Math.min(...channels)) / 2;
+    const vivid = channels.map(channel => Math.round(Math.max(0, Math.min(255, midpoint + (channel - midpoint) * 1.85))));
+    return 'rgb(' + vivid.join(', ') + ')';
+  });
+}
+
 if (result?.completed === questions.length) {
-  const profile = interpret(result.raw);
+  const profile = interpret(result.raw).map(axis => ({ ...axis, colors: resultColors(axis) }));
   const strongest = profile.filter(axis => axis.intensity !== 'Balanced')
     .sort((a, b) => b.strength - a.strength).slice(0, 3);
   const summary = strongest.length
@@ -38,15 +49,15 @@ if (result?.completed === questions.length) {
     const header = make('div', '', 'axis-heading');
     header.append(make('h2', axis.title), make('span', axis.intensity, 'intensity'));
     const labels = make('div', '', 'bar-labels');
-    axis.poles.forEach(([name, color], i) => {
+    axis.poles.forEach(([name], i) => {
       const label = make('div', '', 'bar-label');
-      label.style.setProperty('--pole', color);
+      label.style.setProperty('--pole', axis.colors[i]);
       label.append(make('span', name), make('strong', axis.display[i] + '%'));
       labels.append(label);
     });
     const bar = make('div', '', 'bar');
     bar.setAttribute('aria-hidden', 'true');
-    axis.poles.forEach(([, color], i) => {
+    axis.colors.forEach((color, i) => {
       const segment = make('span', '');
       segment.style.backgroundColor = color;
       segment.style.width = (i === 0 ? axis.positive : axis.negative) + '%';
@@ -121,14 +132,16 @@ function download(profile, counts) {
     ctx.fillText(axis.title, 72, y);
     ctx.font = '22px system-ui';
     ctx.textAlign = 'left';
+    ctx.fillStyle = axis.colors[0];
     ctx.fillText(axis.poles[0][0] + '  ' + axis.display[0] + '%', 72, y + 38);
     ctx.textAlign = 'right';
+    ctx.fillStyle = axis.colors[1];
     ctx.fillText(axis.display[1] + '%  ' + axis.poles[1][0], 1168, y + 38);
     ctx.textAlign = 'left';
     const split = width * axis.positive / 100;
-    ctx.fillStyle = axis.poles[0][1];
+    ctx.fillStyle = axis.colors[0];
     ctx.fillRect(72, y + 53, split, 21);
-    ctx.fillStyle = axis.poles[1][1];
+    ctx.fillStyle = axis.colors[1];
     ctx.fillRect(72 + split, y + 53, width - split, 21);
   });
   ctx.fillStyle = '#544d45';
