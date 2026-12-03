@@ -21,7 +21,7 @@ function render(focus = true) {
   const selected = progress.answers[question.id - 1];
   const completed = progress.answers.filter(Boolean).length;
   heading.textContent = question.text;
-  illustration.src = 'images/questions/' + question.id + '.jpg';
+  illustration.src = 'images/questions/' + question.id + '.jpg?v=edge-to-edge';
   illustration.hidden = false;
   status.textContent = 'Question ' + (progress.cursor + 1) + ' of ' + questions.length;
   meter.max = questions.length;
