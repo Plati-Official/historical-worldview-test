@@ -1,7 +1,7 @@
 import { questions } from './questions.js';
 import { score, interpret, encodeResult, decodeResult } from './scoring.js';
 import { loadProgress, newProgress, saveProgress } from './storage.js';
-import { resultDescriptions } from './result-descriptions.js';
+import { resultDescriptions } from './result-descriptions.js?v=axiomatic';
 
 const status = document.querySelector('#action-status');
 const content = document.querySelector('#result-content');
