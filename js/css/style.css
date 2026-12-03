@@ -89,6 +89,12 @@ progress::-moz-progress-bar { background: var(--forest); }
 .bar-label:last-child { text-align: right; }
 .bar-label strong { font: bold 1.35rem Georgia, serif; }
 .bar { height: 1.1rem; display: flex; background: #e4d9c6; }
+.archetype-card { margin-top: 1.5rem; }
+.archetype-layout { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem 1.75rem; margin-top: 1rem; }
+.archetype-layout img { display: block; width: min(11rem, 100%); height: auto; }
+.archetype-layout > div { flex: 1 1 22rem; }
+.archetype-layout h3 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+.archetype-subtitle { color: var(--muted); font-style: italic; margin-top: .25rem; }
 .interpretation { color: var(--muted); }
 .share { margin-top: 1rem; }
 .share label { font-weight: 650; }
