@@ -1,6 +1,7 @@
 import { questions } from './questions.js';
 import { score, interpret, encodeResult, decodeResult } from './scoring.js';
 import { loadProgress, newProgress, saveProgress } from './storage.js';
+import { resultDescriptions } from './result-descriptions.js';
 
 const status = document.querySelector('#action-status');
 const content = document.querySelector('#result-content');
@@ -51,10 +52,9 @@ if (result?.completed === questions.length) {
       segment.style.width = (i === 0 ? axis.positive : axis.negative) + '%';
       bar.append(segment);
     });
-    const interpretation = axis.intensity === 'Balanced'
-      ? 'Your responses indicate a balanced result on this axis.'
-      : (axis.poles[axis.dominant][0] + ' is your dominant pole. This perspective ' +
-         axis.poles[axis.dominant][2].replace(/^./, initial => initial.toLowerCase()));
+    const descriptions = resultDescriptions[axis.poles[0][0]];
+    const outlook = axis.intensity === 'Balanced' ? 'balanced' : ['positive', 'negative'][axis.dominant];
+    const interpretation = descriptions[outlook];
     section.append(header, labels, bar, make('p', axis.description), make('p', interpretation, 'interpretation'));
     document.querySelector('#profile').append(section);
   }
