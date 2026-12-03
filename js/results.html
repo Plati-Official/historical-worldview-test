@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how you interpret history across ten historical worldview axes.">
+  <title>Your results | Historical Worldview Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/results.js"></script>
+</head>
+<body class="results">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="index.html"><span class="seal" aria-hidden="true">H</span>Historical Worldview Test</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">The ten axes</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell reading" tabindex="-1">
+    <h1>Your historical worldview</h1>
+    <section id="empty" hidden>
+      <p id="empty-message"></p>
+      <a class="button primary" href="quiz.html">Go to the test</a>
+    </section>
+    <div id="result-content" hidden>
+      <p class="counts" id="counts"></p>
+      <p class="lead" id="summary"></p>
+      <p class="muted">A result near 50% can reflect balanced views or few expressed preferences. The percentages describe your selected answers. They have no statistical validation.</p>
+      <div class="actions result-actions">
+        <button id="copy" type="button">Copy results</button>
+        <button id="download" type="button">Download PNG</button>
+        <button id="print" type="button">Print</button>
+      </div>
+      <div class="share">
+        <label for="share-url">Shareable results link</label>
+        <div><input id="share-url" type="url" readonly><button id="share" type="button">Copy link</button></div>
+        <p class="muted">The link contains aggregate scores and your uncertainty count.</p>
+        <p id="action-status" role="status"></p>
+        <textarea id="manual-copy" aria-label="Text to copy" rows="4" readonly hidden></textarea>
+      </div>
+      <div class="axis-list" id="profile"></div>
+      <div class="actions result-actions">
+        <a class="button primary" id="retake" href="quiz.html">Retake the test</a>
+        <a href="index.html">Return to the homepage</a>
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript to view results.</p></noscript>
+  </main>
+  <footer class="shell footer"><span>Historical Worldview Test</span><span>Answers are stored in this browser.</span></footer>
+</body>
+</html>

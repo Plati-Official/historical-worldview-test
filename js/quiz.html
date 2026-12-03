@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how you interpret history across ten historical worldview axes.">
+  <title>Take the test | Historical Worldview Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/quiz.js"></script>
+</head>
+<body class="quiz">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="index.html"><span class="seal" aria-hidden="true">H</span>Historical Worldview Test</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">The ten axes</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell reading quiz-main">
+    <div class="progress-label"><span id="quiz-status"></span><span id="completed"></span></div>
+    <progress id="progress" aria-label="Questions answered" max="70" value="0"></progress>
+    <section class="question-panel" aria-labelledby="question">
+      <h1 id="question" tabindex="-1"></h1>
+      <div class="options" id="options" aria-label="Answers"></div>
+      <noscript><p>Enable JavaScript to take the test.</p></noscript>
+    </section>
+    <div class="actions quiz-controls">
+      <button id="previous" type="button">Previous question</button>
+      <button id="next" type="button" hidden>Next question</button>
+      <button id="restart" class="text-button" type="button">Restart test</button>
+    </div>
+    <p class="muted">Use Tab and Enter, or press an answer’s letter.</p>
+    <p id="storage-warning" role="status" hidden>Browser storage is unavailable. Keep this page open to retain your progress.</p>
+  </main>
+  <footer class="shell footer"><span>Historical Worldview Test</span><span>Answers are stored in this browser.</span></footer>
+</body>
+</html>
