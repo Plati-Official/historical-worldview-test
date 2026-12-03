@@ -28,7 +28,7 @@ test('the question set preserves all 70 IDs, 246 answers and irregular labels', 
 
 test('Questions 1, 5 and 11 reproduce every source choice as signed axis values', () => {
   const examples = [
-    [1, 'A', [0,0,0,0,0,0,1,0,-1,0]], [1, 'B', [0,0,0,0,0,0,0,1,0,-1]], [1, 'C', Array(10).fill(0)],
+    [1, 'A', [0,0,0,0,0,0,1,0,-1,0]], [1, 'B', [0,0,0,0,0,0,0,1,1,-1]], [1, 'C', Array(10).fill(0)],
     [5, 'A', [2,1,1,0,0,0,0,0,0,0]], [5, 'B', [-2,-1,-1,0,0,0,0,0,0,0]], [5, 'C', Array(10).fill(0)],
     [11, 'A', [0,0,0,0,0,0,0,-2,0,0]], [11, 'B', [0,0,0,0,0,1,0,2,0,0]],
     [11, 'C', [0,-1,0,0,0,-2,0,-2,0,0]], [11, 'D', Array(10).fill(0)]
@@ -40,7 +40,14 @@ test('replacing a choice removes all of its previous weights', () => {
   const selections = selected([[1, 'A'], [5, 'A']]);
   assert.equal(score(selections).raw[6], 1);
   selections[0] = 'B';
-  assert.deepEqual(score(selections), { raw: [2,1,1,0,0,0,0,1,0,-1], completed: 2, uncertain: 0 });
+  assert.deepEqual(score(selections), { raw: [2,1,1,0,0,0,0,1,1,-1], completed: 2, uncertain: 0 });
+});
+
+test('revised weights include increases, removals, replacements and opposing contributions', () => {
+  assert.deepEqual(score(selected([[6, 'A']])).raw, [-2,-3,0,0,1,0,0,0,0,0]);
+  assert.deepEqual(score(selected([[25, 'A']])).raw, [0,1,-1,0,0,0,0,0,0,0]);
+  assert.deepEqual(score(selected([[47, 'B']])).raw, [0,0,0,0,0,0,0,0,1,0]);
+  assert.deepEqual(score(selected([[52, 'A']])).raw, [0,0,0,0,0,-2,0,-1,0,0]);
 });
 
 test('zero-point reasoning and explicit uncertainty are distinct', () => {
@@ -80,9 +87,18 @@ test('intensity uses the dominant percentage and inclusive upper thresholds', ()
 test('share fragments round-trip aggregate scores and reject malformed values', () => {
   const result = score(questions.map(q => q.answers[0].label));
   const hash = encodeResult(result);
+  assert.match(hash, /^#r=2\./);
   assert.deepEqual(decodeResult(hash), result);
   assert.equal(hash.split('.').length, 12);
   for (const invalid of ['', '#r=3.0', hash + '.A', hash.replace(/\.\d+$/, '.99'), '#r=1.999999.0.0.0.0.0.0.0.0.0.0']) {
     assert.equal(decodeResult(invalid), null);
   }
+});
+
+test('old shared profiles keep their original bounds and fragment version', () => {
+  const hash = '#r=1.12.24.28.24.22.24.46.54.18.13.0';
+  const legacy = decodeResult(hash);
+  assert.equal(legacy.version, 1);
+  assert.equal(encodeResult(legacy), hash);
+  assert.ok(interpret(legacy.raw, legacy.version).every(axis => axis.positive === 100));
 });
